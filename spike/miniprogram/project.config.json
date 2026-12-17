@@ -1,9 +1,7 @@
 {
   "description": "抠图 Spike 验证工程 —— 仅用于 ISSUE-23 技术验证，不进入正式代码库",
   "packOptions": {
-    "ignore": [
-      { "type": "folder", "value": "testdata" }
-    ]
+    "ignore": []
   },
   "setting": {
     "bundle": false,
@@ -40,7 +38,7 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.10.0",
-  "appid": "touristappid",
+  "appid": "wxf6c1104e666cab36",
   "projectname": "cutout-spike",
   "condition": {}
 }

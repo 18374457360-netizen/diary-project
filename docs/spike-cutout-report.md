@@ -1,8 +1,8 @@
 # ISSUE-23｜抠图模型选型与基准测试（Spike 报告）
 
-> 状态：**部分完成**（本地基准 + 平台事实已闭环；**真机实测未完成**）
+> 状态：**部分完成**（本地基准 + 平台事实 + **模拟器实测**已闭环；**真机实测未完成**）
 > 日期：2026-12-17
-> 结论摘要：选定 **U²-Net 轻量版（u2netp.onnx，4.36 MB，Apache-2.0）**；**模型无法放进分包**，必须运行时下载到 `USER_DATA_PATH`；int8 量化不可用；真机耗时与内存数据待补。
+> 结论摘要：选定 **U²-Net 轻量版（u2netp.onnx，4.36 MB，Apache-2.0）**；**模型无法放进分包**，必须运行时下载到 `USER_DATA_PATH`；int8 量化不可用；**模拟器不支持 `createInferenceSession`，推理相关数据只能真机取**。
 
 ---
 
@@ -13,7 +13,7 @@
 | ② 选定模型与许可 | ✅ **u2netp.onnx**（U²-Net 轻量版），上游 Apache-2.0，可商用、需保留许可声明 |
 | ④ 模型体积能否放进分包 | ❌ **不能**。4.36 MB > 单分包 2 MB 上限，且量化到 2 MB 以内的两条路都走不通（见 §4） |
 | ③ 低端机降级方案 | ⚠️ 已给出策略草案（§6），但**未经真机验证**，需实测后定稿 |
-| ① 机型 × 体积 × 耗时 × 内存 × 质量 实测表 | ❌ **未完成**。仅有 Mac 本地 CPU 基准，真机数据缺失（见 §5、§7） |
+| ① 机型 × 体积 × 耗时 × 内存 × 质量 实测表 | ❌ **未完成**。仅有 Mac 本地 CPU 基准（§5）与模拟器非推理段实测（§7），真机数据缺失 |
 
 **对 ISSUE-01（脚手架与分包）的反向影响**：抠图模型**不能**作为静态资源打进任何分包。分包方案必须预留「模型运行时下载 + 本地缓存」通道，且模型存放域名需在 `project.config.json` / 小程序后台配置 `downloadFile` 合法域名。**这一条必须在 ISSUE-01 开工前确认。**
 
@@ -143,20 +143,71 @@
 
 ---
 
-## 7. 未完成项（阻塞验收）
+## 7. 模拟器实测（2026-12-17，AppID `wxf6c1104e666cab36`）
+
+用 `miniprogram-automator` 驱动微信开发者工具（基础库 3.18.3，模拟机型 iPhone 17），页面 `pages/cutout` 自动跑完测试，原始结果落盘 `spike/results/simulator.json`。
+
+### 7.1 关键结论：模拟器不支持推理
+
+```
+createInferenceSession:fail 开发者工具暂时不支持此 API 调试，请使用真机进行开发
+```
+
+`typeof wx.createInferenceSession === 'function'`（API 存在），但**任何模型加载在开发者工具里都会直接失败**。这意味着：
+
+- 推理耗时、内存峰值、`precisionLevel` 对比、两条加载路径的实测，**全部只能在真机上取**。
+- 模拟器只能验证**不依赖推理**的环节（预处理、文件系统、Canvas）。
+
+### 7.2 A 段：模拟器可验证项（全部通过）
+
+| 测试 | 结果 | 说明 |
+|---|---|---|
+| A2 预处理链路自检 | ✅ **通过** | Canvas → `getImageData` → NCHW float32，与 Python 基准逐通道比对 |
+| A3 `USER_DATA_PATH` 可写可读 | ✅ **通过** | 写入 1024 B 耗时 2~5 ms，读回字节数一致，可正常 `unlinkSync` |
+| A4 代码包路径只读性 | ✅ **已确认限制** | `copyFileSync('models/u2netp.onnx', USER_DATA_PATH/...)` 报 `permission denied` |
+
+**A4 的意义**：代码包内文件只读，**无法从代码包拷到 `USER_DATA_PATH`**。模型只能走 `wx.downloadFile` 网络下载，不存在「把模型塞进代码包再拷出来用」的路径。
+
+### 7.3 预处理移植正确性（重要）
+
+Python 侧 `cutout_core.preprocess()` 与 JS 侧 `preprocess()` 对同一张 `cat.jpg` 的逐通道统计对比：
+
+| 通道 | JS（实测 max=250） | 固定 max=222 后 | Python（PIL BILINEAR） | 固定 max 后偏差 |
+|---|---|---|---|---|
+| R mean | -0.3536 | **-0.1311** | -0.1301 | **0.0010** |
+| G mean | 0.3283 | **0.6265** | 0.6280 | **0.0015** |
+| B mean | 0.1563 | **0.4037** | 0.4047 | **0.0010** |
+| std 最大偏差 | 0.0866 | — | — | **0.0025** |
+
+**结论：JS 移植完全正确。** 固定归一化基准后，mean/std 偏差仅 0.001~0.0025。
+
+原始偏差（0.22~0.30）**100% 来自重采样后的最大像素值不同**：canvas `drawImage` 得 max=250，PIL BILINEAR 得 max=222。由于 rembg 流程是「除以全图 max」再标准化，max 不同会整体平移输入分布。
+
+> **待真机确认**：这个平移（mean 偏移约 0.22~0.30）是否影响抠图质量。模型训练时每张图的 max 各不相同，理论上在分布内，但**需真机端到端验证**。若质量不佳，可考虑改为固定除以 255 或在端侧统一重采样策略。
+
+### 7.4 踩到的两个真实移植坑（已修复，务必在 ISSUE-24 复用）
+
+| 坑 | 现象 | 修复 |
+|---|---|---|
+| **canvas 缓冲区默认 300×150** | `type="2d"` canvas 只设 CSS 尺寸时，绘制缓冲区仍是 300×150。`getImageData(0,0,320,320)` 取到约 56% 空白像素，max 与均值全错（mean 偏差高达 1.6） | 拿到节点后**显式设置 `node.width = node.height = 320`**，再 `drawImage` |
+| **`createImage` 不认相对路径** | `image.src = 'testdata/cat.jpg'` 触发 `onerror` | 用 `fs.readFileSync(path, 'base64')` 转 data URL 加载（代码包内文件） |
+
+### 7.5 仍未完成的项
 
 | # | 缺口 | 阻塞原因 | 需要什么 |
 |---|---|---|---|
-| 1 | **真机实测数据表**（机型 × 体积 × 加载耗时 × 推理耗时 × 内存峰值 × 质量评分） | 无真机；Spike 小程序工程无法在模拟器启动 | 3~5 台真机（高/中/低端 + iOS/Android），或至少先在模拟器跑通 |
-| 2 | **模拟器冒烟验证**：`createInferenceSession` 实际可用性、代码包路径与 `USER_DATA_PATH` 两条加载路径、`precisionLevel` 对耗时的影响 | 工程 `appid` 为 `touristappid`，开发者工具 CLI 报错 `不存在此 AppID (code 10)` | **一个真实 AppID**（个人主体测试号即可） |
-| 3 | 模型下载域名 | 运行时下载需要 HTTPS 合法域名 | 确认是否已有可用域名；个人主体小程序能否配置 `downloadFile` 合法域名需实测 |
-| 4 | 内存峰值 | 未测 | 真机实测时用开发者工具的性能面板采集 |
+| 1 | **真机实测数据表**（机型 × 体积 × 加载耗时 × 推理耗时 × 内存峰值 × 质量评分） | 模拟器不支持该 API（§7.1） | **3~5 台真机**（高/中/低端 + iOS/Android） |
+| 2 | 两条加载路径（代码包 / `USER_DATA_PATH`）真机可用性 | 同上 | 真机 |
+| 3 | `precisionLevel` 0/2/4 对耗时的影响 | 同上 | 真机 |
+| 4 | 内存峰值 | 未测 | 真机 + 性能面板 |
+| 5 | 归一化基准偏移对质量的影响（§7.3） | 需端到端推理 | 真机 |
+| 6 | 模型下载域名 | 运行时下载需要 HTTPS 合法域名 | 确认是否已有可用域名；个人主体能否配置 `downloadFile` 合法域名需实测 |
 
-**Spike 小程序工程已就绪**（`spike/miniprogram/`），补上 AppID 后即可直接跑：
+**Spike 小程序工程已就绪**（`spike/miniprogram/`），真机可直接跑：
 
-- `pages/cutout/cutout.js` 覆盖 5 项测试：代码包路径加载、`USER_DATA_PATH` 加载、fp16 模型、端到端推理（含预处理/后处理/透明底贴纸）、`precisionLevel` 0/2/4 对比。
-- 结论汇总在 `app.globalData.report`，并以 `[SPIKE_REPORT]` 前缀打到 console，便于自动化脚本抓取。
-- `spike/automation/` 已装好 `miniprogram-automator`，待 AppID 就绪后写驱动脚本。
+- `pages/cutout/cutout.js` 分 A 段（模拟器可验证）与 B 段（真机）：B1 代码包路径加载、B2 `USER_DATA_PATH` 加载、B3 fp16 模型、B4 端到端推理、B5 `precisionLevel` 0/2/4 对比。
+- 结论汇总在 `app.globalData.report`，并以 `[SPIKE_REPORT]` 前缀打到 console。
+- 驱动脚本 `spike/automation/run_spike.js`（`cli auto` 拿 autoPort → `automator.connect` → 轮询 `report.done` → 落盘 `results/simulator.json`）。
 
 ---
 
@@ -174,6 +225,9 @@ python3 bench.py models/u2netp_int8.onnx results/int8 10
 
 # 3. 生成 原图 | 蒙版 | 贴纸 三联对比图
 python3 compare.py results/fp32 results/fp32_compare
+
+# 4. 模拟器实测（需先在 project.config.json 填入 AppID，并启动开发者工具）
+cd automation && node run_spike.js 44215
 ```
 
 模型文件未入库（见 `.gitignore`），需自行下载并校验 SHA256：
@@ -197,17 +251,17 @@ spike/
 ├── compare.py              # 三联对比图生成
 ├── testdata/               # 6 张测试图
 ├── models/                 # u2netp / fp16 / int8（不入库）
-├── results/                # bench.json + 贴纸样张 + 对比图
-├── miniprogram/            # Spike 小程序工程（待 AppID）
-└── automation/             # miniprogram-automator（node_modules 不入库）
+├── results/                # bench.json + 贴纸样张 + 对比图 + simulator.json
+├── miniprogram/            # Spike 小程序工程（已配 AppID，A 段模拟器可跑 / B 段需真机）
+└── automation/             # run_spike.js 驱动脚本 + miniprogram-automator（node_modules 不入库）
 ```
 
 ---
 
 ## 10. 下一步
 
-1. **用户提供真实 AppID** → 在模拟器跑通 `spike/miniprogram`，拿到 `precisionLevel` 与两条加载路径的实测结论。
-2. **真机实测** → 补齐验收标准①的数据表，定稿 §6 降级阈值。
+1. ~~**用户提供真实 AppID**~~ ✅ 已完成（`wxf6c1104e666cab36`），模拟器 A 段全部通过（§7）。
+2. **真机实测** → 模拟器不支持 `createInferenceSession`，推理耗时 / 内存峰值 / `precisionLevel` 对比 / 两条加载路径**只能真机取**。补齐验收①数据表，定稿 §6 降级阈值。
 3. **回写 ISSUE-01** → 把「模型不进分包、运行时下载 + 本地缓存」写进脚手架方案，并确认下载域名。
-4. **修订 ISSUE-24** → 把「WASM 推理」改为「`wx.createInferenceSession` 加载 `.onnx`」，模型加载位置改为 `USER_DATA_PATH`（见 §1）。
+4. **修订 ISSUE-24** → 把「WASM 推理」改为「`wx.createInferenceSession` 加载 `.onnx`」，模型加载位置改为 `USER_DATA_PATH`（见 §1）；同时把 §7.4 两个 Canvas 坑写进实现注意事项。
 5. 上述完成后本 Issue 方可关闭。当前**不应关闭**。

@@ -1,0 +1,202 @@
+{
+  "collectedAt": "2026-12-17T14:04:27.580Z",
+  "appid": "wxf6c1104e666cab36",
+  "env": {
+    "sdk": "3.18.3",
+    "hasApi": "function",
+    "hasWasm": "object",
+    "userDataPath": "http://usr",
+    "platform": "devtools",
+    "model": "iPhone 17"
+  },
+  "report": {
+    "sdk": "3.18.3",
+    "platform": "devtools",
+    "model": "iPhone 17",
+    "hasApi": "function",
+    "sim": {
+      "testImageInPackage": {
+        "ok": true,
+        "size": 35009
+      },
+      "preprocess": {
+        "ok": true,
+        "ms": 32,
+        "pixelMax": 250,
+        "pyPixelMax": 222,
+        "stats": [
+          {
+            "ch": "R",
+            "js": {
+              "name": "R",
+              "mean": -0.3536,
+              "std": 0.6816,
+              "min": -2.0306,
+              "max": 1.7948
+            },
+            "jsFixedMax": {
+              "name": "R",
+              "mean": -0.1311,
+              "std": 0.7676,
+              "min": -2.0196,
+              "max": 2.2882
+            },
+            "py": {
+              "name": "R",
+              "mean": -0.1301,
+              "std": 0.7655,
+              "min": -1.8228,
+              "max": 1.9932
+            },
+            "dMean": 0.2235,
+            "dStd": 0.0839,
+            "dMeanFixed": 0.001,
+            "dStdFixed": 0.0021
+          },
+          {
+            "ch": "G",
+            "js": {
+              "name": "G",
+              "mean": 0.3283,
+              "std": 0.706,
+              "min": -1.8929,
+              "max": 2.3036
+            },
+            "jsFixedMax": {
+              "name": "G",
+              "mean": 0.6265,
+              "std": 0.7951,
+              "min": -1.8748,
+              "max": 2.8509
+            },
+            "py": {
+              "name": "G",
+              "mean": 0.628,
+              "std": 0.7926,
+              "min": -1.6335,
+              "max": 2.3682
+            },
+            "dMean": 0.2997,
+            "dStd": 0.0866,
+            "dMeanFixed": 0.0015,
+            "dStdFixed": 0.0025
+          },
+          {
+            "ch": "B",
+            "js": {
+              "name": "B",
+              "mean": 0.1563,
+              "std": 0.646,
+              "min": -1.3244,
+              "max": 2.64
+            },
+            "jsFixedMax": {
+              "name": "B",
+              "mean": 0.4037,
+              "std": 0.7275,
+              "min": -1.2639,
+              "max": 3.2006
+            },
+            "py": {
+              "name": "B",
+              "mean": 0.4047,
+              "std": 0.7253,
+              "min": -1.1238,
+              "max": 2.64
+            },
+            "dMean": 0.2484,
+            "dStd": 0.0793,
+            "dMeanFixed": 0.001,
+            "dStdFixed": 0.0022
+          }
+        ],
+        "maxAbsDiff": 0.2997,
+        "maxAbsDiffFixedMax": 0.0025,
+        "pass": true
+      },
+      "userDataPathWritable": {
+        "ok": true,
+        "path": "http://usr",
+        "writeMs": 4,
+        "size": 1024,
+        "readOk": true
+      },
+      "copyFromCodePackage": {
+        "ok": false,
+        "err": "copyFileSync:fail permission denied, open models/u2netp.onnx"
+      }
+    },
+    "device": {
+      "codePackage": {
+        "ok": false,
+        "err": "onError: {\"errMsg\":\"createInferenceSession:fail 开发者工具暂时不支持此 API 调试，请使用真机进行开发\"}"
+      },
+      "userDataPath": {
+        "ok": false,
+        "err": "copyFileSync:fail permission denied, open models/u2netp.onnx"
+      },
+      "fp16Model": {
+        "ok": false,
+        "err": "onError: {\"errMsg\":\"createInferenceSession:fail 开发者工具暂时不支持此 API 调试，请使用真机进行开发\"}"
+      }
+    },
+    "errors": [
+      "模拟器不支持 createInferenceSession，B 段需真机"
+    ],
+    "done": true,
+    "finishedAt": 1797516261638
+  },
+  "pageLogs": [
+    "基础库 3.18.3｜createInferenceSession=function",
+    "▶ A2 预处理链路自检（cat.jpg）",
+    "  代码包内 testdata/cat.jpg 存在，35009 B",
+    "  预处理 32 ms｜像素最大值 JS=250 / PY=222",
+    "  R 通道 mean JS=-0.3536 PY=-0.1301（Δ0.2235）｜固定max后 Δ0.001｜std Δ0.0839→Δ0.0021",
+    "  G 通道 mean JS=0.3283 PY=0.628（Δ0.2997）｜固定max后 Δ0.0015｜std Δ0.0866→Δ0.0025",
+    "  B 通道 mean JS=0.1563 PY=0.4047（Δ0.2484）｜固定max后 Δ0.001｜std Δ0.0793→Δ0.0022",
+    "  最大偏差 0.2997 → 固定 max 后 0.0025 → ✅ JS 移植正确，差异仅来自重采样后的 max",
+    "▶ A3 USER_DATA_PATH 可写可读",
+    "  ✅ 写入 4 ms（1024 B）→ 读回 一致 → 已清理",
+    "▶ A4 代码包路径 copyFileSync 到 USER_DATA_PATH",
+    "  ❌ copyFileSync:fail permission denied, open models/u2netp.onnx",
+    "  → 代码包路径只读，模型只能走 wx.downloadFile 下载到 USER_DATA_PATH",
+    "▶ B1 代码包路径 models/u2netp.onnx",
+    "  ❌ onError: {\"errMsg\":\"createInferenceSession:fail 开发者工具暂时不支持此 API 调试，请使用真机进行开发\"}",
+    "  → 模拟器不支持此 API，B 段需真机验证",
+    "▶ B2 USER_DATA_PATH 路径加载",
+    "  ❌ copyFileSync:fail permission denied, open models/u2netp.onnx",
+    "▶ B3 fp16 模型 models/u2netp_fp16.onnx",
+    "  ❌ onError: {\"errMsg\":\"createInferenceSession:fail 开发者工具暂时不支持此 API 调试，请使用真机进行开发\"}",
+    "—— 全部测试结束 ——"
+  ],
+  "driverLogs": [
+    "[14:04:16.601] 自动化端口 44215",
+    "[14:04:16.633] 已连接自动化",
+    "[14:04:16.633] reLaunch /pages/cutout/cutout",
+    "[14:04:21.260] console.log: [SPIKE] 基础库 3.18.3｜createInferenceSession=function",
+    "[14:04:21.260] console.log: [SPIKE] ▶ A2 预处理链路自检（cat.jpg）",
+    "[14:04:21.260] console.log: [SPIKE]   代码包内 testdata/cat.jpg 存在，35009 B",
+    "[14:04:21.477] console.log: [SPIKE] 基础库 3.18.3｜createInferenceSession=function",
+    "[14:04:21.478] console.log: [SPIKE] ▶ A2 预处理链路自检（cat.jpg）",
+    "[14:04:21.478] console.log: [SPIKE]   代码包内 testdata/cat.jpg 存在，35009 B",
+    "[14:04:21.623] console.log: [SPIKE]   预处理 32 ms｜像素最大值 JS=250 / PY=222",
+    "[14:04:21.624] console.log: [SPIKE]   R 通道 mean JS=-0.3536 PY=-0.1301（Δ0.2235）｜固定max后 Δ0.001｜std Δ0.0839→Δ0.0021",
+    "[14:04:21.625] console.log: [SPIKE]   G 通道 mean JS=0.3283 PY=0.628（Δ0.2997）｜固定max后 Δ0.0015｜std Δ0.0866→Δ0.0025",
+    "[14:04:21.626] console.log: [SPIKE]   B 通道 mean JS=0.1563 PY=0.4047（Δ0.2484）｜固定max后 Δ0.001｜std Δ0.0793→Δ0.0022",
+    "[14:04:21.626] console.log: [SPIKE]   最大偏差 0.2997 → 固定 max 后 0.0025 → ✅ JS 移植正确，差异仅来自重采样后的 max",
+    "[14:04:21.626] console.log: [SPIKE] ▶ A3 USER_DATA_PATH 可写可读",
+    "[14:04:21.628] console.log: [SPIKE]   ✅ 写入 4 ms（1024 B）→ 读回 一致 → 已清理",
+    "[14:04:21.628] console.log: [SPIKE] ▶ A4 代码包路径 copyFileSync 到 USER_DATA_PATH",
+    "[14:04:21.628] console.log: [SPIKE]   ❌ copyFileSync:fail permission denied, open models/u2netp.onnx",
+    "[14:04:21.628] console.log: [SPIKE]   → 代码包路径只读，模型只能走 wx.downloadFile 下载到 USER_DATA_PATH",
+    "[14:04:21.629] console.log: [SPIKE] ▶ B1 代码包路径 models/u2netp.onnx",
+    "[14:04:21.647] console.log: [SPIKE]   ❌ onError: {\"errMsg\":\"createInferenceSession:fail 开发者工具暂时不支持此 API 调试，请使用真机进行开发\"}",
+    "[14:04:21.647] console.log: [SPIKE]   → 模拟器不支持此 API，B 段需真机验证",
+    "[14:04:21.647] console.log: [SPIKE] ▶ B2 USER_DATA_PATH 路径加载",
+    "[14:04:21.647] console.log: [SPIKE]   ❌ copyFileSync:fail permission denied, open models/u2netp.onnx",
+    "[14:04:21.647] console.log: [SPIKE] ▶ B3 fp16 模型 models/u2netp_fp16.onnx",
+    "[14:04:21.647] console.log: [SPIKE]   ❌ onError: {\"errMsg\":\"createInferenceSession:fail 开发者工具暂时不支持此 API 调试，请使用真机进行开发\"}",
+    "[14:04:21.647] console.log: [SPIKE_REPORT] {\"sdk\":\"3.18.3\",\"platform\":\"devtools\",\"model\":\"iPhone 17\",\"hasApi\":\"function\",\"sim\":{\"testImageInPackage\":{\"ok\":true,\"size\":35009},\"preprocess\":{\"ok\":true,\"ms\":32,\"pixelMax\":250,\"pyPixelMax\":222,\"stats\":[{\"ch\":\"R\",\"js\":{\"name\":\"R\",\"mean\":-0.3536,\"std\":0.6816,\"min\":-2.0306,\"max\":1.7948},\"jsFixedMax\":{\"name\":\"R\",\"mean\":-0.1311,\"std\":0.7676,\"min\":-2.0196,\"max\":2.2882},\"py\":{\"name\":\"R\",\"mean\":-0.1301,\"std\":0.7655,\"min\":-1.8228,\"max\":1.9932},\"dMean\":0.2235,\"dStd\":0.0839,\"dMeanFixed\":0.001,\"dStdFixed\":0.0021},{\"ch\":\"G\",\"js\":{\"name\":\"G\",\"mean\":0.3283,\"std\":0.706,\"min\":-1.8929,\"max\":2.3036},\"jsFixedMax\":{\"name\":\"G\",\"mean\":0.6265,\"std\":0.7951,\"min\":-1.8748,\"max\":2.8509},\"py\":{\"name\":\"G\",\"mean\":0.628,\"std\":0.7926,\"min\":-1.6335,\"max\":2.3682},\"dMean\":0.2997,\"dStd\":0.0866,\"dMeanFixed\":0.0015,\"dStdFixed\":0.0025},{\"ch\":\"B\",\"js\":{\"name\":\"B\",\"mean\":0.1563,\"std\":0.646,\"min\":-1.3244,\"max\":2.64},\"jsFixedMax\":{\"name\":\"B\",\"mean\":0.4037,\"std\":0.7275,\"min\":-1.2639,\"max\":3.2006},\"py\":{\"name\":\"B\",\"mean\":0.4047,\"std\":0.7253,\"min\":-1.1238,\"max\":2.64},\"dMean\":0.2484,\"dStd\":0.0793,\"dMeanFixed\":0.001,\"dStdFixed\":0.0022}],\"maxAbsDiff\":0.2997,\"maxAbsDiffFixedMax\":0.0025,\"pass\":true},\"userDataPathWritable\":{\"ok\":true,\"path\":\"http://usr\",\"writeMs\":4,\"size\":1024,\"readOk\":true},\"copyFromCodePackage\":{\"ok\":false,\"err\":\"copyFileSync:fail permission denied, open models/u2netp.onnx\"}},\"device\":{\"codePackage\":{\"ok\":false,\"err\":\"onError: {\\\"errMsg\\\":\\\"createInferenceSession:fail 开发者工具暂时不支持此 API 调试，请使用真机进行开发\\\"}\"},\"userDataPath\":{\"ok\":false,\"err\":\"copyFileSync:fail permission denied, open models/u2netp.onnx\"},\"fp16Model\":{\"ok\":false,\"err\":\"onError: {\\\"errMsg\\\":\\\"createInferenceSession:fail 开发者工具暂时不支持此 API 调试，请使用真机进行开发\\\"}\"}},\"errors\":[\"模拟器不支持 createInferenceSession，B 段需真机\"],\"done\":true,\"finishedAt\":1797516261638}",
+    "[14:04:21.648] console.log: [SPIKE] —— 全部测试结束 ——"
+  ]
+}
