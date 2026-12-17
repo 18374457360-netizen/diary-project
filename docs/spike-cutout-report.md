@@ -17,6 +17,18 @@
 
 **对 ISSUE-01（脚手架与分包）的反向影响**：抠图模型**不能**作为静态资源打进任何分包。分包方案必须预留「模型运行时下载 + 本地缓存」通道，且模型存放域名需在 `project.config.json` / 小程序后台配置 `downloadFile` 合法域名。**这一条必须在 ISSUE-01 开工前确认。**
 
+**对 ISSUE-24（抠图推理链路接入）的反向影响**：ISSUE-24 当前写的是「WASM 推理（Worker 内运行）」，涉及文件含 `core/cutout/wasm-loader.js`。**该技术路线需修订**：
+
+| 项 | ISSUE-24 现写法 | Spike 结论 |
+|---|---|---|
+| 推理方式 | WASM（ONNX → wasm） | **不需要转 WASM**。`wx.createInferenceSession` 直接加载 `.onnx` |
+| 模型格式 | `.wasm` / `.wasm.br` | **`.onnx`** |
+| 加载位置 | 代码包内（`pkg-cutout/models/`） | **`USER_DATA_PATH`**（运行时下载） |
+| 文件 | `core/cutout/wasm-loader.js` | 改为模型下载与缓存模块（如 `core/cutout/model-loader.js`） |
+| 基础库 | 受 WASM 约束（待核实） | **≥ 2.30.0** |
+
+> 补充说明：本 Spike 未验证 WASM 路线，也未验证 Worker 内运行。`wx.createInferenceSession` 是平台原生推理接口，是否需要额外 Worker 隔离、其对主线程的影响，均需在真机实测中确认（见 §7）。
+
 ---
 
 ## 2. 平台事实（已核实官方文档）
@@ -197,4 +209,5 @@ spike/
 1. **用户提供真实 AppID** → 在模拟器跑通 `spike/miniprogram`，拿到 `precisionLevel` 与两条加载路径的实测结论。
 2. **真机实测** → 补齐验收标准①的数据表，定稿 §6 降级阈值。
 3. **回写 ISSUE-01** → 把「模型不进分包、运行时下载 + 本地缓存」写进脚手架方案，并确认下载域名。
-4. 上述完成后本 Issue 方可关闭。当前**不应关闭**。
+4. **修订 ISSUE-24** → 把「WASM 推理」改为「`wx.createInferenceSession` 加载 `.onnx`」，模型加载位置改为 `USER_DATA_PATH`（见 §1）。
+5. 上述完成后本 Issue 方可关闭。当前**不应关闭**。
