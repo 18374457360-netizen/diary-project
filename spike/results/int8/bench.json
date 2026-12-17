@@ -1,0 +1,75 @@
+{
+  "model": "u2netp_int8.onnx",
+  "size_mb": 1.261,
+  "session_load_ms": 237.8,
+  "runs": 10,
+  "threads": 1,
+  "results": [
+    {
+      "file": "n01440764_tench.JPEG",
+      "orig": [
+        500,
+        375
+      ],
+      "median_ms": 751.1,
+      "p95_ms": 753.4,
+      "min_ms": 750.1,
+      "fg_ratio": 0.997
+    },
+    {
+      "file": "n02123045_tabby.JPEG",
+      "orig": [
+        335,
+        500
+      ],
+      "median_ms": 750.9,
+      "p95_ms": 752.1,
+      "min_ms": 749.3,
+      "fg_ratio": 1.0
+    },
+    {
+      "file": "n07734744_mushroom.JPEG",
+      "orig": [
+        500,
+        480
+      ],
+      "median_ms": 750.7,
+      "p95_ms": 765.5,
+      "min_ms": 750.2,
+      "fg_ratio": 0.998
+    },
+    {
+      "file": "n07747607_orange.JPEG",
+      "orig": [
+        332,
+        500
+      ],
+      "median_ms": 751.1,
+      "p95_ms": 751.9,
+      "min_ms": 750.4,
+      "fg_ratio": 0.999
+    },
+    {
+      "file": "n07930864_cup.JPEG",
+      "orig": [
+        500,
+        352
+      ],
+      "median_ms": 751.0,
+      "p95_ms": 752.2,
+      "min_ms": 750.5,
+      "fg_ratio": 0.996
+    },
+    {
+      "file": "person.jpg",
+      "orig": [
+        640,
+        440
+      ],
+      "median_ms": 751.0,
+      "p95_ms": 755.9,
+      "min_ms": 750.3,
+      "fg_ratio": 0.996
+    }
+  ]
+}

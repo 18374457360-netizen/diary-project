@@ -1,0 +1,18 @@
+<view class="wrap">
+  <view class="title">ISSUE-23 抠图技术验证</view>
+
+  <view class="row"><text class="k">基础库</text><text class="v">{{env.sdk}}</text></view>
+  <view class="row"><text class="k">createInferenceSession</text><text class="v">{{env.hasApi}}</text></view>
+  <view class="row"><text class="k">WXWebAssembly</text><text class="v">{{env.hasWasm}}</text></view>
+
+  <view class="section">输入（原图缩放到 320×320）</view>
+  <canvas type="2d" id="src" class="cv"></canvas>
+
+  <view class="section">输出（透明底贴纸）</view>
+  <canvas type="2d" id="out" class="cv"></canvas>
+
+  <view class="section">日志</view>
+  <scroll-view scroll-y class="log">
+    <view wx:for="{{logs}}" wx:key="index" class="line">{{item}}</view>
+  </scroll-view>
+</view>

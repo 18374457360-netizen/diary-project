@@ -1,0 +1,4 @@
+{
+  "desc": "spike 工程，无需索引",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

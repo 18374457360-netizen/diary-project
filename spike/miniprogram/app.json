@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/cutout/cutout"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F8F5EE",
+    "navigationBarTitleText": "抠图 Spike",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F5EE"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

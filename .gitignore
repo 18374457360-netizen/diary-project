@@ -1,0 +1,15 @@
+# Spike 产物：模型与依赖不入库（体积大 / 可复现）
+spike/models/
+spike/miniprogram/models/
+spike/automation/node_modules/
+
+# 质量样张只保留三联对比图，原始贴纸 PNG 不入库
+spike/results/fp32/*_sticker.png
+spike/results/fp16/*_sticker.png
+spike/results/int8/*_sticker.png
+
+# 小程序本地私有配置与 IDE 缓存
+project.private.config.json
+.idea/
+.DS_Store
+node_modules/
