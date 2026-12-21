@@ -1,0 +1,124 @@
+/* ============================================================
+ * 全局样式 —— 水彩手绘风设计 Token
+ * 来源：docs/UI设计Token落地清单.md
+ * 约束：无纯黑、无直角、无硬阴影、无胶囊圆角、无高饱和色
+ * ============================================================ */
+
+page {
+  /* ── 色彩：纸与墨 ── */
+  --paper-bg: #F8F5EE;        /* 全局页面底色、书页底色、弹窗底色 */
+  --ink: #3A3734;             /* 正文、手绘边框、图标、标签文字（代替纯黑） */
+  --ink-sub: #6B655F;         /* 次要文字 */
+  --input-bg: #FDFBF7;        /* 输入框底色，比页面底色更浅 */
+
+  /* ── 色彩：主操作与水彩装饰 ── */
+  --accent: #C78A68;          /* 封面标题、主操作按钮（暖棕） */
+  --wc-blue: #87A8B8;         /* 仅装饰，不做大面积背景 */
+  --wc-rose: #D8A8A0;
+  --wc-gray: #C8C2B8;
+  --wc-orange: #E8C99B;
+
+  /* ── 色彩：功能态 ── */
+  --success: #78A888;
+  --warning: #D8A868;
+  --error: #C87870;
+
+  /* ── 色彩：遮罩与阴影（禁冷色重阴影） ── */
+  --mask: rgba(58, 55, 52, 0.4);
+  --shadow-soft: rgba(58, 55, 52, 0.12);
+  --shadow-sticker: rgba(58, 55, 52, 0.15);
+
+  /* ── 字体：手写体仅装饰，长正文一律系统无衬线 ── */
+  --font-title-family: "ZCOOL KuaiLe", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-label-family: "ZCOOL KuaiLe", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-body-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  --font-title-size: 44rpx;
+  --font-title-lh: 1.2;
+  --font-label-size: 32rpx;
+  --font-label-lh: 1.3;
+  --font-body-size: 28rpx;
+  --font-body-lh: 1.6;
+  --font-tip-size: 24rpx;
+  --font-tip-lh: 1.5;
+  --font-btn-size: 30rpx;
+  --font-btn-lh: 1.3;
+
+  /* ── 圆角（禁直角、禁胶囊） ── */
+  --radius-input: 12rpx;
+  --radius-card: 16rpx;       /* 卡片、弹窗、标准按钮 */
+  --radius-photo: 20rpx;      /* 图片框、拍立得边框、贴纸底板 */
+  --radius-cover: 24rpx;      /* 账本封面 */
+
+  /* ── 间距（基数 8rpx） ── */
+  --sp-xs: 8rpx;
+  --sp-sm: 16rpx;
+  --sp-md: 24rpx;
+  --sp-lg: 32rpx;
+  --sp-xl: 40rpx;
+
+  /* ── 书页规格（TN 1:1.9） ── */
+  --page-w: 360rpx;
+  --page-h: 684rpx;
+  --page-margin-x: 32rpx;
+  --page-margin-y: 40rpx;
+  --spine-w: 20rpx;
+
+  /* ── 动效 ── */
+  --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-flip: 480ms;          /* 翻页 400–550ms 区间中值 */
+
+  background-color: var(--paper-bg);
+  color: var(--ink);
+  font-family: var(--font-body-family);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-lh);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, image, scroll-view, button, input, textarea {
+  box-sizing: border-box;
+}
+
+/* 手写标题：仅用于封面标题、页面大标题、日期标签 */
+.hd-title {
+  font-family: var(--font-title-family);
+  font-size: var(--font-title-size);
+  line-height: var(--font-title-lh);
+  color: var(--ink);
+}
+
+.hd-label {
+  font-family: var(--font-label-family);
+  font-size: var(--font-label-size);
+  line-height: var(--font-label-lh);
+  color: var(--ink);
+}
+
+/* 辅助说明文字 */
+.hd-tip {
+  font-size: var(--font-tip-size);
+  line-height: var(--font-tip-lh);
+  color: var(--ink-sub);
+}
+
+/* 通用卡片：纸色底 + 弥散阴影，无硬边 */
+.hd-card {
+  background-color: var(--paper-bg);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4rpx 16rpx var(--shadow-soft);
+}
+
+/* 安全区适配 */
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 调试页统一容器（内部页，不进 MVP 主流程） */
+.debug-page {
+  padding: var(--sp-lg);
+}

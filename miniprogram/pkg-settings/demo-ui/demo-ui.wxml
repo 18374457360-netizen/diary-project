@@ -1,0 +1,129 @@
+<paper-bg color="#F8F5EE" opacity="{{8}}">
+  <view class="demo">
+    <view class="demo__head">
+      <text class="hd-title">手绘基础组件</text>
+      <text class="hd-tip">ISSUE-02 验收页 · 自查：无纯黑 / 无直角 / 无硬阴影 / 无胶囊圆角</text>
+    </view>
+
+    <!-- ① 按钮 -->
+    <view class="demo__block hd-card">
+      <text class="hd-label">① hd-button</text>
+      <view class="demo__row">
+        <hd-button text="主按钮" bindtap="noop" />
+        <hd-button text="次要按钮" type="ghost" bindtap="noop" />
+        <hd-button text="文字按钮" type="text" bindtap="noop" />
+      </view>
+      <view class="demo__row">
+        <hd-button text="大号" size="lg" bindtap="noop" />
+        <hd-button text="中号" size="md" bindtap="noop" />
+        <hd-button text="小号" size="sm" bindtap="noop" />
+      </view>
+      <view class="demo__row">
+        <hd-button text="禁用" disabled bindtap="noop" />
+        <hd-button text="加载中" loading bindtap="noop" />
+      </view>
+      <view class="demo__row">
+        <hd-button text="占满宽度" block bindtap="noop" />
+      </view>
+      <text class="hd-tip">点按钮看水彩涟漪（从触点扩散）</text>
+    </view>
+
+    <!-- ② 输入框 -->
+    <view class="demo__block hd-card">
+      <text class="hd-label">② hd-input</text>
+      <hd-input
+        value="{{inputValue}}"
+        placeholder="单行输入"
+        bindinput="onInput"
+      />
+      <hd-input
+        mode="textarea"
+        rows="{{3}}"
+        value="{{multiValue}}"
+        placeholder="多行输入"
+        show-count
+        maxlength="{{200}}"
+        bindinput="onMultiInput"
+      />
+      <hd-input placeholder="禁用态" disabled />
+    </view>
+
+    <!-- ③ 开关 -->
+    <view class="demo__block hd-card">
+      <text class="hd-label">③ hd-switch</text>
+      <view class="demo__row">
+        <hd-switch checked="{{switchOn}}" label="翻页动画" bindchange="onSwitchChange" />
+      </view>
+      <text class="hd-tip">当前：{{switchOn ? '开' : '关'}}（非系统原生 switch）</text>
+    </view>
+
+    <!-- ④ 滑块 -->
+    <view class="demo__block hd-card">
+      <text class="hd-label">④ hd-slider</text>
+      <hd-slider
+        value="{{sliderValue}}"
+        min="{{0}}"
+        max="{{100}}"
+        step="{{1}}"
+        show-value
+        bindinput="onSliderInput"
+        bindchange="onSliderChange"
+      />
+      <text class="hd-tip">拖动圆钮（非系统原生 slider）</text>
+    </view>
+
+    <!-- ⑤ 色板 -->
+    <view class="demo__block hd-card">
+      <text class="hd-label">⑤ color-swatches · 正文色（仅对比度 ≥4.5:1）</text>
+      <color-swatches
+        value="{{bodyColor}}"
+        only-body
+        columns="{{5}}"
+        bindchange="onBodyColor"
+      />
+      <view class="demo__preview" style="background-color: #F8F5EE;">
+        <text class="demo__preview-text" style="color: {{bodyColor}};">正文预览 {{bodyColor}}</text>
+      </view>
+
+      <text class="hd-label demo__sub">全部文字色（含仅装饰色）</text>
+      <color-swatches value="{{bodyColor}}" columns="{{5}}" bindchange="onBodyColor" />
+
+      <text class="hd-label demo__sub">纸色板</text>
+      <color-swatches paper value="{{paperColor}}" columns="{{3}}" bindchange="onPaperColor" />
+      <text class="hd-tip">无自由取色入口，只有预设色</text>
+    </view>
+
+    <!-- ⑥ 弹窗 -->
+    <view class="demo__block hd-card">
+      <text class="hd-label">⑥ hd-dialog</text>
+      <hd-button text="打开弹窗" bindtap="openDialog" />
+      <text class="hd-tip">结果：{{dialogResult}}｜遮罩 rgba(58,55,52,0.4)</text>
+    </view>
+
+    <!-- ⑦ 纸纹 -->
+    <view class="demo__block hd-card">
+      <text class="hd-label">⑦ paper-bg（纸纹 6%~10%）</text>
+      <view class="demo__paper">
+        <paper-bg color="#F8F5EE" opacity="{{6}}">
+          <view class="demo__paper-inner">opacity 6%</view>
+        </paper-bg>
+      </view>
+      <view class="demo__paper">
+        <paper-bg color="#F8F5EE" opacity="{{10}}">
+          <view class="demo__paper-inner">opacity 10%</view>
+        </paper-bg>
+      </view>
+    </view>
+
+    <hd-dialog
+      id="demoDialog"
+      title="删除这一页？"
+      content="文字页不支持单页删除，请到编辑页按段落删除。"
+      confirm-text="去编辑"
+      cancel-text="取消"
+      show-close
+      bindconfirm="onDialogConfirm"
+      bindcancel="onDialogCancel"
+    />
+  </view>
+</paper-bg>

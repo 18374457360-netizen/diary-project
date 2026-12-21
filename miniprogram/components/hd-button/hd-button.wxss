@@ -1,0 +1,137 @@
+/* hd-button · 手绘风格按钮
+ * 禁：纯黑、直角、硬阴影、胶囊圆角 */
+
+.hd-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* 裁掉溢出按钮边界的涟漪 */
+  border-radius: var(--radius-card); /* 16rpx */
+  box-sizing: border-box;
+  transition: transform var(--dur-fast) var(--ease-soft),
+    opacity var(--dur-fast) var(--ease-soft);
+}
+
+.hd-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* ── 尺寸 ── */
+.hd-btn--lg {
+  height: 88rpx;
+  padding: 0 var(--sp-xl);
+}
+.hd-btn--md {
+  height: 72rpx;
+  padding: 0 var(--sp-lg);
+}
+.hd-btn--sm {
+  height: 56rpx;
+  padding: 0 var(--sp-md);
+}
+
+/* ── 主按钮：暖棕底 + 浅色文字 ── */
+.hd-btn--primary {
+  background-color: var(--accent);
+  box-shadow: 0 4rpx 16rpx var(--shadow-soft);
+}
+.hd-btn--primary .hd-btn__text {
+  color: #FFFDF8;
+}
+
+/* ── 次要按钮：白底 + 炭灰细描边 ── */
+.hd-btn--ghost {
+  background-color: var(--input-bg);
+  border: 1rpx solid var(--ink);
+  box-shadow: 0 2rpx 8rpx var(--shadow-soft);
+}
+.hd-btn--ghost .hd-btn__text {
+  color: var(--ink);
+}
+
+/* ── 文字按钮：无底无框 ── */
+.hd-btn--text {
+  background-color: transparent;
+}
+.hd-btn--text .hd-btn__text {
+  color: var(--accent);
+}
+
+/* ── 禁用态：降低不透明度，不用灰色系统态 ── */
+.hd-btn--disabled {
+  opacity: 0.45;
+}
+
+.hd-btn__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+}
+
+.hd-btn__text {
+  font-family: var(--font-body-family);
+  font-size: var(--font-btn-size);
+  line-height: var(--font-btn-lh);
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+.hd-btn--sm .hd-btn__text {
+  font-size: var(--font-tip-size);
+}
+
+/* ── 淡水彩扩散涟漪 ── */
+.hd-btn__ripple {
+  position: absolute;
+  width: 24rpx;
+  height: 24rpx;
+  margin-left: -12rpx;
+  margin-top: -12rpx;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0.55;
+  animation: hd-ripple var(--dur-base) var(--ease-soft) forwards;
+}
+
+.hd-btn__ripple--primary {
+  background-color: #FFFDF8;
+}
+.hd-btn__ripple--ghost {
+  background-color: var(--wc-orange);
+}
+.hd-btn__ripple--text {
+  background-color: var(--wc-orange);
+}
+
+@keyframes hd-ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(14);
+    opacity: 0;
+  }
+}
+
+/* ── 加载态：手绘感圆环，不用系统 spinner ── */
+.hd-btn__spinner {
+  width: 28rpx;
+  height: 28rpx;
+  border: 3rpx solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: hd-spin 900ms linear infinite;
+}
+
+@keyframes hd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

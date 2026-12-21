@@ -1,0 +1,16 @@
+<view class="book">
+  <view class="book__head">
+    <text class="hd-title">{{month}}</text>
+    <text class="hd-tip">MVP 脚手架页 · 阅览逻辑待 ISSUE-09</text>
+  </view>
+
+  <view class="book__block hd-card">
+    <text class="hd-label">占位内容</text>
+    <text class="book__note">双页并排渲染、±2 页虚拟化、翻页与单页操作菜单将在 ISSUE-09 实现。</text>
+  </view>
+
+  <view class="book__actions">
+    <hd-button text="返回书架" type="ghost" bindtap="goShelf" />
+    <hd-button text="写一篇" bindtap="goEdit" />
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的书架",
+  "usingComponents": {
+    "hd-button": "/components/hd-button/hd-button"
+  }
+}

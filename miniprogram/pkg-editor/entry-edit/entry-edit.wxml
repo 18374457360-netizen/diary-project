@@ -1,0 +1,12 @@
+<view class="placeholder">
+  <view class="placeholder__head">
+    <text class="hd-title">写手账</text>
+    <text class="hd-tip">{{pkg}} 分包 · 待 ISSUE-12</text>
+  </view>
+
+  <view class="placeholder__block hd-card">
+    <text class="placeholder__desc">文字流编辑、段落样式、心情、一天一条、2 万字软上限</text>
+  </view>
+
+  <hd-button text="返回" type="ghost" bindtap="goBack" />
+</view>

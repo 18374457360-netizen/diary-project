@@ -13,3 +13,9 @@ project.private.config.json
 .idea/
 .DS_Store
 node_modules/
+
+# 正式工程：本地私有配置与依赖不入库
+miniprogram/project.private.config.json
+miniprogram/tools/node_modules/
+miniprogram/tools/package-lock.json
+miniprogram/assets/fonts/*.ttf

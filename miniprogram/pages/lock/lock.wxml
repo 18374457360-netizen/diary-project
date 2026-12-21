@@ -1,0 +1,13 @@
+<view class="lock">
+  <view class="lock__head">
+    <text class="hd-title">手账本</text>
+    <text class="hd-tip">MVP 阶段未启用密码锁</text>
+  </view>
+
+  <view class="lock__block hd-card">
+    <text class="lock__note">密码、12 位恢复码与生物解锁将在 ISSUE-28 实现。</text>
+    <text class="lock__note">当前可直接进入书架。</text>
+  </view>
+
+  <hd-button text="进入" bindtap="onUnlock" />
+</view>

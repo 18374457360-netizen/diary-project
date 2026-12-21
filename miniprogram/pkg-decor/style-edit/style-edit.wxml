@@ -1,0 +1,12 @@
+<view class="placeholder">
+  <view class="placeholder__head">
+    <text class="hd-title">风格微调</text>
+    <text class="hd-tip">{{pkg}} 分包 · 待 ISSUE-22</text>
+  </view>
+
+  <view class="placeholder__block hd-card">
+    <text class="placeholder__desc">各维度微调与实时预览</text>
+  </view>
+
+  <hd-button text="返回" type="ghost" bindtap="goBack" />
+</view>

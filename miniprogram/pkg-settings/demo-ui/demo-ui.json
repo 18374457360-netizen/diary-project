@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "组件演示",
+  "usingComponents": {
+    "paper-bg": "/components/paper-bg/paper-bg",
+    "hd-button": "/components/hd-button/hd-button",
+    "hd-input": "/components/hd-input/hd-input",
+    "hd-dialog": "/components/hd-dialog/hd-dialog",
+    "hd-switch": "/components/hd-switch/hd-switch",
+    "hd-slider": "/components/hd-slider/hd-slider",
+    "color-swatches": "/components/color-swatches/color-swatches"
+  }
+}

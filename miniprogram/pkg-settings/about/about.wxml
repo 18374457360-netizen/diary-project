@@ -1,0 +1,12 @@
+<view class="placeholder">
+  <view class="placeholder__head">
+    <text class="hd-title">关于</text>
+    <text class="hd-tip">{{pkg}} 分包 · 待 ISSUE-32</text>
+  </view>
+
+  <view class="placeholder__block hd-card">
+    <text class="placeholder__desc">版本、素材来源与授权声明、AI 生成标注</text>
+  </view>
+
+  <hd-button text="返回" type="ghost" bindtap="goBack" />
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "回收站",
+  "usingComponents": {
+    "hd-button": "/components/hd-button/hd-button"
+  }
+}

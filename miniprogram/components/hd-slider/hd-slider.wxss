@@ -1,0 +1,68 @@
+/* hd-slider · 手绘轨道 + 水彩填充 + 手绘圆钮；不用系统原生 slider */
+
+.hd-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  width: 100%;
+  --sl-active: var(--accent);
+}
+
+.hd-slider--disabled {
+  opacity: 0.45;
+}
+
+/* 轨道：加高透明热区，方便手指拖动 */
+.hd-slider__track {
+  position: relative;
+  flex: 1;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+}
+
+.hd-slider__track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 8rpx;
+  margin-top: -4rpx;
+  background-color: var(--wc-gray);
+  border-radius: 4rpx;
+}
+
+.hd-slider__fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 8rpx;
+  margin-top: -4rpx;
+  background-color: var(--sl-active);
+  border-radius: 4rpx;
+}
+
+.hd-slider__thumb {
+  position: absolute;
+  top: 50%;
+  width: 36rpx;
+  height: 36rpx;
+  margin-left: -18rpx;
+  margin-top: -18rpx;
+  border-radius: 50%;
+  background-color: #FFFDF8;
+  border: 1rpx solid var(--ink);
+  box-shadow: 0 2rpx 8rpx var(--shadow-soft);
+  transition: transform var(--dur-fast) var(--ease-soft);
+}
+
+/* 拖动时圆钮轻微放大，给手感反馈 */
+.hd-slider--dragging .hd-slider__thumb {
+  transform: scale(1.15);
+}
+
+.hd-slider__value {
+  min-width: 64rpx;
+  text-align: right;
+}

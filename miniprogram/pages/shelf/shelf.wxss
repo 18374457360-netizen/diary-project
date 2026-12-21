@@ -1,0 +1,44 @@
+.shelf {
+  padding: var(--sp-lg);
+}
+
+.shelf__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+  margin-bottom: var(--sp-lg);
+}
+
+.shelf__block {
+  padding: var(--sp-lg);
+  margin-bottom: var(--sp-md);
+}
+
+.shelf__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+  margin-top: var(--sp-md);
+}
+
+.shelf__list {
+  margin-top: var(--sp-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.shelf__item {
+  padding: var(--sp-md);
+  background-color: var(--input-bg);
+  border-radius: var(--radius-input);
+  border: 1rpx solid var(--wc-gray);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+}
+
+.shelf__item-name {
+  font-size: var(--font-body-size);
+  color: var(--ink);
+}

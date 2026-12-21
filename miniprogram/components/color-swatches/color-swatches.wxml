@@ -1,0 +1,15 @@
+<view class="swatches {{disabled ? 'swatches--disabled' : ''}}">
+  <view class="swatches__grid" style="grid-template-columns: repeat({{columns}}, 1fr);">
+    <view
+      wx:for="{{swatches}}"
+      wx:key="key"
+      class="swatches__item {{inner === item.value ? 'swatches__item--on' : ''}}"
+      data-value="{{item.value}}"
+      data-key="{{item.key}}"
+      bindtap="onPick"
+    >
+      <view class="swatches__dot" style="background-color: {{item.value}};"></view>
+      <text class="swatches__label hd-tip">{{item.label}}</text>
+    </view>
+  </view>
+</view>

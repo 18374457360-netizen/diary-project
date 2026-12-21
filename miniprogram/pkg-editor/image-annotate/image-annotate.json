@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "图片批注",
+  "usingComponents": {
+    "hd-button": "/components/hd-button/hd-button"
+  }
+}

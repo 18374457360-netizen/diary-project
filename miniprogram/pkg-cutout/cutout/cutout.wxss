@@ -1,0 +1,22 @@
+.placeholder {
+  padding: var(--sp-xl) var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+}
+
+.placeholder__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+}
+
+.placeholder__block {
+  padding: var(--sp-lg);
+}
+
+.placeholder__desc {
+  font-size: var(--font-tip-size);
+  line-height: var(--font-tip-lh);
+  color: var(--ink-sub);
+}

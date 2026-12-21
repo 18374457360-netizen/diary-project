@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "风格微调",
+  "usingComponents": {
+    "hd-button": "/components/hd-button/hd-button"
+  }
+}

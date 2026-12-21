@@ -1,0 +1,12 @@
+<view class="placeholder">
+  <view class="placeholder__head">
+    <text class="hd-title">我的贴纸</text>
+    <text class="hd-tip">{{pkg}} 分包 · 待 ISSUE-26</text>
+  </view>
+
+  <view class="placeholder__block hd-card">
+    <text class="placeholder__desc">贴纸管理、任意页复用、容量上限</text>
+  </view>
+
+  <hd-button text="返回" type="ghost" bindtap="goBack" />
+</view>

@@ -1,0 +1,130 @@
+/* hd-dialog · 纸纹底 + 16rpx 圆角 + 手写标题 + 遮罩 rgba(58,55,52,0.4) */
+
+.hd-dialog {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.hd-dialog__mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--mask);
+}
+
+/* ── 淡入 + 缓慢缩放 ── */
+.hd-dialog--in .hd-dialog__mask {
+  animation: hd-mask-in var(--dur-base) var(--ease-soft) forwards;
+}
+.hd-dialog--in .hd-dialog__panel {
+  animation: hd-panel-in var(--dur-base) var(--ease-soft) forwards;
+}
+.hd-dialog--out .hd-dialog__mask {
+  animation: hd-mask-out 200ms var(--ease-soft) forwards;
+}
+.hd-dialog--out .hd-dialog__panel {
+  animation: hd-panel-out 200ms var(--ease-soft) forwards;
+}
+
+.hd-dialog__wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-xl);
+  pointer-events: none;
+}
+
+.hd-dialog__panel {
+  position: relative;
+  width: 100%;
+  max-width: 620rpx;
+  pointer-events: auto;
+  background-color: var(--paper-bg);
+  border-radius: var(--radius-card);
+  box-shadow: 0 8rpx 32rpx var(--shadow-soft);
+  padding: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.hd-dialog__title {
+  text-align: center;
+  color: var(--ink);
+}
+
+.hd-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.hd-dialog__content {
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-lh);
+  color: var(--ink);
+  text-align: center;
+}
+
+.hd-dialog__actions {
+  display: flex;
+  gap: var(--sp-sm);
+  margin-top: var(--sp-xs);
+}
+
+.hd-dialog__close {
+  position: absolute;
+  right: var(--sp-md);
+  top: var(--sp-md);
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hd-dialog__close-x {
+  font-size: 40rpx;
+  line-height: 1;
+  color: var(--ink-sub);
+}
+
+@keyframes hd-mask-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hd-mask-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes hd-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(16rpx);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes hd-panel-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

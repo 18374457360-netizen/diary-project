@@ -1,0 +1,35 @@
+<view class="hd-input {{focused ? 'hd-input--focused' : ''}} {{disabled ? 'hd-input--disabled' : ''}}">
+  <input
+    wx:if="{{mode === 'input'}}"
+    class="hd-input__field"
+    value="{{innerValue}}"
+    placeholder="{{placeholder}}"
+    placeholder-class="hd-input__placeholder"
+    maxlength="{{maxlength}}"
+    disabled="{{disabled}}"
+    adjust-position="{{adjustPosition}}"
+    bindinput="onInput"
+    bindfocus="onFocus"
+    bindblur="onBlur"
+    bindconfirm="onConfirm"
+  />
+  <textarea
+    wx:else
+    class="hd-input__field hd-input__field--multi"
+    style="height: {{rows * 44 + 24}}rpx;"
+    value="{{innerValue}}"
+    placeholder="{{placeholder}}"
+    placeholder-class="hd-input__placeholder"
+    maxlength="{{maxlength}}"
+    disabled="{{disabled}}"
+    adjust-position="{{adjustPosition}}"
+    bindinput="onInput"
+    bindfocus="onFocus"
+    bindblur="onBlur"
+    bindconfirm="onConfirm"
+  ></textarea>
+
+  <view wx:if="{{showCount}}" class="hd-input__count">
+    <text class="hd-tip">{{innerValue.length}}{{maxlength > 0 ? ' / ' + maxlength : ''}}</text>
+  </view>
+</view>

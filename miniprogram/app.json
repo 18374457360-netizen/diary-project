@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/shelf/shelf",
+    "pages/book/book",
+    "pages/lock/lock"
+  ],
+  "subpackages": [
+    {
+      "root": "pkg-editor",
+      "name": "pkgEditor",
+      "pages": [
+        "entry-edit/entry-edit",
+        "image-annotate/image-annotate"
+      ]
+    },
+    {
+      "root": "pkg-decor",
+      "name": "pkgDecor",
+      "pages": [
+        "style-picker/style-picker",
+        "style-edit/style-edit",
+        "material-center/material-center",
+        "sticker-lib/sticker-lib"
+      ]
+    },
+    {
+      "root": "pkg-cutout",
+      "name": "pkgCutout",
+      "pages": [
+        "cutout/cutout"
+      ]
+    },
+    {
+      "root": "pkg-settings",
+      "name": "pkgSettings",
+      "pages": [
+        "settings/settings",
+        "backup/backup",
+        "recycle/recycle",
+        "about/about",
+        "demo-ui/demo-ui"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/shelf/shelf": {
+      "network": "wifi",
+      "packages": [
+        "pkgEditor"
+      ]
+    },
+    "pages/book/book": {
+      "network": "wifi",
+      "packages": [
+        "pkgEditor",
+        "pkgDecor"
+      ]
+    }
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#F8F5EE",
+    "navigationBarTitleText": "手账本",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F5EE",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "renderer": "webview"
+}

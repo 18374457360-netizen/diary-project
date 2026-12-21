@@ -1,0 +1,18 @@
+<view
+  class="hd-btn hd-btn--{{type}} hd-btn--{{size}} {{block ? 'hd-btn--block' : ''}} {{disabled ? 'hd-btn--disabled' : ''}}"
+  hover-class="none"
+  bindtap="onTap"
+>
+  <!-- 涟漪：淡水彩扩散，从触点开始 -->
+  <view
+    wx:if="{{rippleOn}}"
+    class="hd-btn__ripple hd-btn__ripple--{{type}}"
+    style="left: {{rippleX < 0 ? '50%' : rippleX + 'px'}}; top: {{rippleY < 0 ? '50%' : rippleY + 'px'}};"
+  ></view>
+
+  <view class="hd-btn__body">
+    <view wx:if="{{loading}}" class="hd-btn__spinner"></view>
+    <text wx:elif="{{text}}" class="hd-btn__text">{{text}}</text>
+    <slot wx:else></slot>
+  </view>
+</view>

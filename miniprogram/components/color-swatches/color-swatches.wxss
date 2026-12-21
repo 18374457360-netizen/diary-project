@@ -1,0 +1,50 @@
+/* color-swatches · 预设色板，无自由取色入口 */
+
+.swatches {
+  width: 100%;
+}
+
+.swatches--disabled {
+  opacity: 0.45;
+}
+
+.swatches__grid {
+  display: grid;
+  gap: var(--sp-sm);
+}
+
+.swatches__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-xs);
+  padding: var(--sp-xs);
+  border-radius: var(--radius-input);
+  border: 1rpx solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-soft),
+    background-color var(--dur-fast) var(--ease-soft);
+}
+
+.swatches__item--on {
+  border-color: var(--ink);
+  background-color: var(--input-bg);
+}
+
+.swatches__dot {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  border: 1rpx solid var(--wc-gray);
+  box-sizing: border-box;
+}
+
+.swatches__item--on .swatches__dot {
+  border-color: var(--ink);
+  box-shadow: 0 2rpx 8rpx var(--shadow-soft);
+}
+
+.swatches__label {
+  font-size: 20rpx;
+  line-height: 1.2;
+  text-align: center;
+}

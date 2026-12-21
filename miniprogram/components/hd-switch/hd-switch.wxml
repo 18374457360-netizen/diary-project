@@ -1,0 +1,10 @@
+<view
+  class="hd-switch {{inner ? 'hd-switch--on' : ''}} {{disabled ? 'hd-switch--disabled' : ''}}"
+  style="{{inner ? '--sw-active: ' + activeColor + ';' : ''}}"
+  bindtap="onTap"
+>
+  <view class="hd-switch__track">
+    <view class="hd-switch__thumb"></view>
+  </view>
+  <text wx:if="{{label}}" class="hd-switch__label">{{label}}</text>
+</view>

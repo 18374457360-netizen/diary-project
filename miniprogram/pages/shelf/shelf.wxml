@@ -1,0 +1,30 @@
+<view class="shelf">
+  <view class="shelf__head">
+    <text class="hd-title">我的手账本</text>
+    <text class="hd-tip">MVP 脚手架页 · 基础库 {{sdkVersion}}</text>
+  </view>
+
+  <view class="shelf__block hd-card">
+    <text class="hd-label">主包页面</text>
+    <view class="shelf__row">
+      <hd-button text="月度手账册" bindtap="goBook" />
+      <hd-button text="解锁页" type="ghost" bindtap="goLock" />
+    </view>
+  </view>
+
+  <view class="shelf__block hd-card">
+    <text class="hd-label">分包入口（验证分包配置）</text>
+    <view class="shelf__list">
+      <view
+        class="shelf__item"
+        wx:for="{{subpackages}}"
+        wx:key="path"
+        data-path="{{item.path}}"
+        bindtap="goSub"
+      >
+        <text class="shelf__item-name">{{item.name}}</text>
+        <text class="hd-tip">{{item.path}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "hd-button": "../hd-button/hd-button"
+  }
+}

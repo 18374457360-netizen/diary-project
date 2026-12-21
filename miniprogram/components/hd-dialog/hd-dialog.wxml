@@ -1,0 +1,30 @@
+<view wx:if="{{visible}}" class="hd-dialog hd-dialog--{{phase}}">
+  <!-- 遮罩：rgba(58,55,52,0.4) -->
+  <view class="hd-dialog__mask" bindtap="onMaskTap"></view>
+
+  <view class="hd-dialog__wrap">
+    <view class="hd-dialog__panel" catchtap="noop">
+      <view wx:if="{{showClose}}" class="hd-dialog__close" bindtap="onCancel">
+        <text class="hd-dialog__close-x">×</text>
+      </view>
+
+      <text wx:if="{{title}}" class="hd-dialog__title hd-label">{{title}}</text>
+
+      <view class="hd-dialog__body">
+        <text wx:if="{{content}}" class="hd-dialog__content">{{content}}</text>
+        <slot></slot>
+      </view>
+
+      <view class="hd-dialog__actions">
+        <hd-button
+          wx:if="{{cancelText}}"
+          text="{{cancelText}}"
+          type="ghost"
+          block
+          bindtap="onCancel"
+        />
+        <hd-button text="{{confirmText}}" block bindtap="onConfirm" />
+      </view>
+    </view>
+  </view>
+</view>

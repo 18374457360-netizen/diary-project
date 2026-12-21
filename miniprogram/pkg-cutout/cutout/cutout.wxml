@@ -1,0 +1,12 @@
+<view class="placeholder">
+  <view class="placeholder__head">
+    <text class="hd-title">抠图</text>
+    <text class="hd-tip">{{pkg}} 分包 · 待 ISSUE-24</text>
+  </view>
+
+  <view class="placeholder__block hd-card">
+    <text class="placeholder__desc">端侧推理（u2netp.onnx，模型运行时下载到 USER_DATA_PATH）</text>
+  </view>
+
+  <hd-button text="返回" type="ghost" bindtap="goBack" />
+</view>

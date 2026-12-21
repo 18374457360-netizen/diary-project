@@ -1,0 +1,51 @@
+/* hd-input · 底 #FDFBF7 + 细手绘边框 + 圆角 12rpx */
+
+.hd-input {
+  position: relative;
+  width: 100%;
+  background-color: var(--input-bg);
+  border: 1rpx solid var(--wc-gray);
+  border-radius: var(--radius-input);
+  padding: var(--sp-sm) var(--sp-md);
+  transition: border-color var(--dur-fast) var(--ease-soft),
+    box-shadow var(--dur-fast) var(--ease-soft);
+}
+
+/* 聚焦：换成炭灰描边 + 弥散阴影，不用系统蓝 */
+.hd-input--focused {
+  border-color: var(--ink);
+  box-shadow: 0 2rpx 12rpx var(--shadow-soft);
+}
+
+.hd-input--disabled {
+  opacity: 0.5;
+}
+
+.hd-input__field {
+  width: 100%;
+  min-height: 44rpx;
+  font-family: var(--font-body-family);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-lh);
+  color: var(--ink);
+  background-color: transparent;
+  border: none;
+  outline: none;
+}
+
+.hd-input__field--multi {
+  resize: none;
+  line-height: 44rpx;
+}
+
+.hd-input__placeholder {
+  color: var(--ink-sub);
+  opacity: 0.6;
+  font-size: var(--font-body-size);
+}
+
+.hd-input__count {
+  position: absolute;
+  right: var(--sp-sm);
+  bottom: var(--sp-xs);
+}

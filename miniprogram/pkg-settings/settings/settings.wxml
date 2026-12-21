@@ -1,0 +1,12 @@
+<view class="placeholder">
+  <view class="placeholder__head">
+    <text class="hd-title">设置</text>
+    <text class="hd-tip">{{pkg}} 分包 · 待 ISSUE-32</text>
+  </view>
+
+  <view class="placeholder__block hd-card">
+    <text class="placeholder__desc">权限管理、翻页动画开关、水印说明</text>
+  </view>
+
+  <hd-button text="返回" type="ghost" bindtap="goBack" />
+</view>

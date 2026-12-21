@@ -1,0 +1,11 @@
+<view class="paper-bg" style="background-color: {{color}};">
+  <!-- 纸纹独立成层，用 opacity 控制强度（6%~10%），不压内容层 -->
+  <view
+    wx:if="{{texture}}"
+    class="paper-bg__texture"
+    style="background-image: url({{texture}}); background-size: {{size}}px {{size}}px; opacity: {{opacity / 100}};"
+  ></view>
+  <view class="paper-bg__content">
+    <slot></slot>
+  </view>
+</view>

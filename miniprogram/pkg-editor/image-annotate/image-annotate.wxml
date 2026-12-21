@@ -1,0 +1,12 @@
+<view class="placeholder">
+  <view class="placeholder__head">
+    <text class="hd-title">图片批注</text>
+    <text class="hd-tip">{{pkg}} 分包 · 待 ISSUE-17</text>
+  </view>
+
+  <view class="placeholder__block hd-card">
+    <text class="placeholder__desc">多段批注、跟随图片缩放</text>
+  </view>
+
+  <hd-button text="返回" type="ghost" bindtap="goBack" />
+</view>
