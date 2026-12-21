@@ -20,6 +20,18 @@ const AUTO_PORT = Number(process.argv[2] || 44215);
 const PROJECT = path.resolve(__dirname, '../miniprogram');
 const OUT = path.resolve(__dirname, '../results/simulator.json');
 
+/** 从工程配置读取 AppID（优先 project.private.config.json，本地私有、不入库） */
+function readAppId() {
+  const base = path.resolve(__dirname, '..', 'miniprogram');
+  for (const f of ['project.private.config.json', 'project.config.json']) {
+    try {
+      const cfg = JSON.parse(fs.readFileSync(path.join(base, f), 'utf8'));
+      if (cfg.appid) return cfg.appid;
+    } catch (e) { /* 文件不存在则跳过 */ }
+  }
+  return '(未配置)';
+}
+
 const lines = [];
 function log(s) {
   const line = `[${new Date().toISOString().slice(11, 23)}] ${s}`;
@@ -79,7 +91,7 @@ function enableAuto() {
     const finalData = await page.data();
     const result = {
       collectedAt: new Date().toISOString(),
-      appid: 'wxf6c1104e666cab36',
+      appid: readAppId(),
       env: finalData && finalData.env,
       report,
       pageLogs: (finalData && finalData.logs) || [],

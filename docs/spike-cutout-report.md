@@ -143,7 +143,7 @@
 
 ---
 
-## 7. 模拟器实测（2026-12-17，AppID `wxf6c1104e666cab36`）
+## 7. 模拟器实测（2026-12-17，个人主体测试号）
 
 用 `miniprogram-automator` 驱动微信开发者工具（基础库 3.18.3，模拟机型 iPhone 17），页面 `pages/cutout` 自动跑完测试，原始结果落盘 `spike/results/simulator.json`。
 
@@ -226,9 +226,21 @@ python3 bench.py models/u2netp_int8.onnx results/int8 10
 # 3. 生成 原图 | 蒙版 | 贴纸 三联对比图
 python3 compare.py results/fp32 results/fp32_compare
 
-# 4. 模拟器实测（需先在 project.config.json 填入 AppID，并启动开发者工具）
+# 4. 模拟器实测（需先配置 AppID，并启动开发者工具）
 cd automation && node run_spike.js 44215
 ```
+
+**AppID 配置方式（仓库为公开仓库，不入库明文）**：
+
+`project.config.json` 的 `appid` 留空，真实 AppID 写在 `spike/miniprogram/project.private.config.json`（已被 `.gitignore` 忽略）：
+
+```json
+{ "appid": "<你的 AppID>" }
+```
+
+依据微信官方文档：*「`project.private.config.json` 中的相同设置优先级高于 `project.config.json`」*，且 `appid` 是官方举例的私有配置字段（[项目配置文件](https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html)）。`run_spike.js` 会按 `project.private.config.json` → `project.config.json` 顺序读取 AppID。
+
+> 前提：开发者工具需开启「设置 → 安全设置 → 服务端口」，CLI 与自动化才可连接。
 
 模型文件未入库（见 `.gitignore`），需自行下载并校验 SHA256：
 
@@ -260,7 +272,7 @@ spike/
 
 ## 10. 下一步
 
-1. ~~**用户提供真实 AppID**~~ ✅ 已完成（`wxf6c1104e666cab36`），模拟器 A 段全部通过（§7）。
+1. ~~**用户提供真实 AppID**~~ ✅ 已完成（个人主体测试号），模拟器 A 段全部通过（§7）。
 2. **真机实测** → 模拟器不支持 `createInferenceSession`，推理耗时 / 内存峰值 / `precisionLevel` 对比 / 两条加载路径**只能真机取**。补齐验收①数据表，定稿 §6 降级阈值。
 3. **回写 ISSUE-01** → 把「模型不进分包、运行时下载 + 本地缓存」写进脚手架方案，并确认下载域名。
 4. **修订 ISSUE-24** → 把「WASM 推理」改为「`wx.createInferenceSession` 加载 `.onnx`」，模型加载位置改为 `USER_DATA_PATH`（见 §1）；同时把 §7.4 两个 Canvas 坑写进实现注意事项。
