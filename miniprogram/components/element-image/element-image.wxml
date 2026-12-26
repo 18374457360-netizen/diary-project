@@ -1,0 +1,13 @@
+<!-- 图片元素：几何来自 view.style，本组件不自己算位置 -->
+<view wx:if="{{view}}" class="el el--image" style="{{view.style}}">
+  <image
+    wx:if="{{view.payload.thumbFileId || view.payload.fileId}}"
+    class="el__img"
+    src="{{view.payload.thumbFileId || view.payload.fileId}}"
+    mode="aspectFill"
+    lazy-load
+  />
+  <view wx:else class="el__placeholder">
+    <text class="el__placeholder-text">图片</text>
+  </view>
+</view>

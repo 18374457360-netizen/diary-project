@@ -1,0 +1,56 @@
+/* page-renderer · 单页三层（背景 < 文字 < 元素） */
+
+.page {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--paper-bg, #F8F5EE);
+}
+
+/* 三层共用：铺满整页，自身不参与排版 */
+.page__layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 背景图案：方格 / 横线 / 牛皮纸 / 纯色 / 渐变，CSS 来自视图 */
+.page__bg-pattern {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/*
+ * 文字行：几何与样式全部由布局引擎给出（内联 style），
+ * 这里只补「不折行」这一条硬约束 —— 渲染层绝不自行折行。
+ */
+.page__line {
+  position: absolute;
+  white-space: nowrap;
+  font-family: var(--font-body-family);
+  color: var(--ink, #3A3734);
+}
+
+/* 元素层：每个元素由 element-* 组件按 view.style 绝对定位 */
+.page__layer--element {
+  pointer-events: none;
+}
+
+/* 不支持的元素类型（frame / divider / dateStamp）占位 */
+.page__placeholder {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx dashed rgba(58, 55, 52, 0.25);
+  border-radius: 12rpx;
+  background-color: rgba(200, 194, 184, 0.18);
+}
+
+.page__placeholder-text {
+  font-size: 22rpx;
+  color: var(--ink-sub, #6B655F);
+}

@@ -1,0 +1,33 @@
+<!-- 双页容器：左页 + 书脊 + 右页；尺寸全部来自视图，不写死 -->
+<view
+  wx:if="{{spread}}"
+  class="spread"
+  style="width: {{spread.pageWidth * 2 + spread.spine.width}}rpx; height: {{spread.pageHeight}}rpx;"
+>
+  <!-- 左页 -->
+  <view
+    class="spread__slot spread__slot--left"
+    style="width: {{spread.pageWidth}}rpx; height: {{spread.pageHeight}}rpx;"
+  >
+    <page-renderer wx:if="{{spread.left}}" page="{{spread.left}}" />
+  </view>
+
+  <!-- 书脊装订线：淡淡炭灰虚线（PRD 9.4） -->
+  <view
+    class="spread__spine"
+    style="width: {{spread.spine.width}}rpx; height: {{spread.pageHeight}}rpx;"
+  >
+    <view
+      class="spread__spine-line"
+      style="border-left: {{spread.spine.style}} 1rpx {{spread.spine.color}};"
+    ></view>
+  </view>
+
+  <!-- 右页：奇数页末组右位为 null，不伪造空白页（规则 6） -->
+  <view
+    class="spread__slot spread__slot--right"
+    style="width: {{spread.pageWidth}}rpx; height: {{spread.pageHeight}}rpx;"
+  >
+    <page-renderer wx:if="{{spread.right}}" page="{{spread.right}}" />
+  </view>
+</view>

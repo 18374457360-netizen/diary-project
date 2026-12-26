@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "paper-bg": "../paper-bg/paper-bg",
+    "element-image": "../element-image/element-image",
+    "element-video": "../element-video/element-video",
+    "element-audio": "../element-audio/element-audio",
+    "element-sticker": "../element-sticker/element-sticker",
+    "element-textbox": "../element-textbox/element-textbox"
+  }
+}

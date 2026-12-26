@@ -1,0 +1,40 @@
+<!-- 单页：三层叠放（背景 < 文字 < 元素），z 值来自视图 -->
+<view
+  wx:if="{{page}}"
+  class="page"
+  style="width: {{page.width}}rpx; height: {{page.height}}rpx;"
+>
+  <!-- 层 0 · 背景：纸色 + 纸纹（paper-bg）+ 5 类图案 -->
+  <view class="page__layer page__layer--bg" style="z-index: {{page.layers[0].z}};">
+    <paper-bg color="{{page.bg.color}}" opacity="{{page.textureOpacity}}" textured="{{true}}">
+      <view
+        class="page__bg-pattern"
+        style="{{page.bgCss}} top: {{page.bgInsetTop}}rpx;"
+      ></view>
+    </paper-bg>
+  </view>
+
+  <!-- 层 1 · 文字：逐行 nowrap，几何与样式全部来自布局引擎 -->
+  <view class="page__layer page__layer--text" style="z-index: {{page.layers[1].z}};">
+    <view
+      wx:for="{{page.lines}}"
+      wx:key="key"
+      class="page__line"
+      style="{{item.style}}"
+    >{{item.text}}</view>
+  </view>
+
+  <!-- 层 2 · 元素：按 zIndex 升序；不支持的类型走占位 -->
+  <view class="page__layer page__layer--element" style="z-index: {{page.layers[2].z}};">
+    <block wx:for="{{page.elements}}" wx:key="id">
+      <element-image wx:if="{{item.component === 'element-image'}}" view="{{item}}" />
+      <element-video wx:elif="{{item.component === 'element-video'}}" view="{{item}}" />
+      <element-audio wx:elif="{{item.component === 'element-audio'}}" view="{{item}}" />
+      <element-sticker wx:elif="{{item.component === 'element-sticker'}}" view="{{item}}" />
+      <element-textbox wx:elif="{{item.component === 'element-textbox'}}" view="{{item}}" />
+      <view wx:else class="page__placeholder" style="{{item.style}}">
+        <text class="page__placeholder-text">{{item.type}}</text>
+      </view>
+    </block>
+  </view>
+</view>

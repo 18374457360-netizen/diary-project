@@ -1,0 +1,37 @@
+/* page-spread · 双页容器 + 书脊装订线 */
+
+.spread {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  /* 翻页阴影：暖调柔和，禁冷色重阴影（PRD 9.4） */
+  box-shadow: 0 8rpx 24rpx rgba(58, 55, 52, 0.12);
+  border-radius: var(--radius-photo, 20rpx);
+}
+
+.spread__slot {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+.spread__slot--left {
+  border-radius: 20rpx 0 0 20rpx;
+}
+
+.spread__slot--right {
+  border-radius: 0 20rpx 20rpx 0;
+}
+
+/* 书脊：20rpx 宽的过渡区，中间一条虚线 */
+.spread__spine {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  background-color: var(--paper-bg, #F8F5EE);
+}
+
+.spread__spine-line {
+  width: 0;
+  height: 100%;
+}

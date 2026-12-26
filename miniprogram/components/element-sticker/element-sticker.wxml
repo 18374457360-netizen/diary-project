@@ -1,0 +1,7 @@
+<!-- 贴纸元素：本轮占位（真实贴纸图待 stickers 集合接入）；几何来自 view.style -->
+<view wx:if="{{view}}" class="el el--sticker" style="{{view.style}}">
+  <view class="el__placeholder">
+    <text class="el__placeholder-text">贴纸</text>
+    <text wx:if="{{view.crop}}" class="el__placeholder-sub">已裁切</text>
+  </view>
+</view>

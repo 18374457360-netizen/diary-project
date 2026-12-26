@@ -1,0 +1,36 @@
+/* element-audio · 语音卡片（波形条 + 时长） */
+
+.el {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 16rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background-color: var(--input-bg, #FDFBF7);
+  box-shadow: 0 4rpx 12rpx rgba(58, 55, 52, 0.15);
+}
+
+.el__wave {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.el__bar {
+  width: 4rpx;
+  min-height: 4rpx;
+  border-radius: 2rpx;
+  background-color: var(--wc-blue, #87A8B8);
+}
+
+.el__duration {
+  flex: none;
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: var(--ink-sub, #6B655F);
+}

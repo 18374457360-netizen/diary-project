@@ -1,0 +1,34 @@
+/* element-textbox · 文本框元素（气泡） */
+
+.el {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 16rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background-color: var(--input-bg, #FDFBF7);
+  box-shadow: 0 4rpx 12rpx rgba(58, 55, 52, 0.15);
+}
+
+.el__text {
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: var(--ink, #3A3734);
+}
+
+/* 说话气泡：左下角带小尾巴 */
+.el--bubble-speech {
+  border-bottom-left-radius: 4rpx;
+}
+
+/* 想法气泡：四角更圆 */
+.el--bubble-thought {
+  border-radius: 32rpx;
+}
+
+/* 便签：牛皮纸底 */
+.el--bubble-note {
+  background-color: #E8C99B;
+}

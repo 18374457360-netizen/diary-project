@@ -1,0 +1,8 @@
+<!-- 文本框元素：气泡样式由 bubbleStyle 决定；几何来自 view.style -->
+<view
+  wx:if="{{view}}"
+  class="el el--textbox el--bubble-{{view.payload.bubbleStyle || 'plain'}}"
+  style="{{view.style}}"
+>
+  <text class="el__text">{{view.payload.text}}</text>
+</view>

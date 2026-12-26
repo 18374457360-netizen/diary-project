@@ -1,0 +1,12 @@
+<!-- 语音卡片：波形条 + 时长；几何来自 view.style -->
+<view wx:if="{{view}}" class="el el--audio" style="{{view.style}}">
+  <view class="el__wave">
+    <!-- 波形条值可能重复，故不写 wx:key（条数固定为 24，性能影响可忽略） -->
+    <view
+      wx:for="{{view.payload.waveformBars}}"
+      class="el__bar"
+      style="height: {{item * 100}}%;"
+    ></view>
+  </view>
+  <text class="el__duration">{{view.payload.durationText}}</text>
+</view>
